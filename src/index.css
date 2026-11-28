@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #0b5130;
+  --color-brand-dark: #073b22;
+  --color-brand-light: #e7f0eb;
+  --color-accent: #f6b300;
+  --color-accent-dark: #e0a200;
+  --color-soft: #f4f5f4;
+  --color-ink: #1d1d1d;
+  --color-muted: #7a7a7a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-brand {
+  @apply btn bg-brand text-white hover:bg-brand-dark;
+}
+@utility btn-accent {
+  @apply btn bg-accent text-ink hover:bg-accent-dark;
+}
+@utility btn-ghost {
+  @apply btn border border-gray-300 bg-white text-ink hover:bg-gray-50;
+}
+@utility input {
+  @apply w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20;
+}
+@utility section-tag {
+  @apply flex items-center gap-2 text-xs font-medium text-muted before:h-px before:w-6 before:bg-accent;
+}
